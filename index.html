@@ -732,7 +732,7 @@ button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
 <div id="transferBox" class="modal" hidden>
   <div class="pbox wide">
     <h3>Copy my account</h3>
-    <p>Copy this code. On the Zeta Strike website, go to Settings, press LOAD MY ACCOUNT and paste it (Ctrl+V). Your name, rank, Cans, heroes and skins come with you! Never give this code to anyone else.</p>
+    <p>Copy this code. On the Zeta Strike website (on any computer), go to Settings, press LOAD MY ACCOUNT and paste it (Ctrl+V). Your name, rank, Cans, heroes and skins come with you! Never give this code to anyone else.</p>
     <textarea id="transferCode" readonly rows="5" style="width:100%;font:12px monospace;background:rgba(0,0,0,.4);color:#fff;border-radius:10px;padding:8px;user-select:all"></textarea>
     <div class="row"><button class="btn" id="transferCopy" type="button">COPY CODE</button><button class="btn alt" id="transferClose" type="button">CLOSE</button></div>
   </div>
@@ -740,7 +740,7 @@ button:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
 <div id="importBox" class="modal" hidden>
   <div class="pbox wide">
     <h3>Load my account</h3>
-    <p>In the Claude version of Zeta Strike, go to Settings and press COPY MY ACCOUNT. Paste that code here to bring your name, rank, Cans, heroes and skins.</p>
+    <p>In the Claude version of Zeta Strike (or on another computer), go to Settings and press COPY MY ACCOUNT. Paste that code here to bring your name, rank, Cans, heroes and skins.</p>
     <textarea id="importCode" rows="5" style="width:100%;font:12px monospace;background:rgba(0,0,0,.4);color:#fff;border-radius:10px;padding:8px"></textarea>
     <p id="importMsg"></p>
     <div class="row"><button class="btn" id="importGo" type="button">LOAD</button><button class="btn alt" id="importClose" type="button">CLOSE</button></div>
@@ -7041,7 +7041,8 @@ function importCode(code) {
   saveProfile();
   return '';
 }
-[window.ZSWeb ? 'setTransfer' : 'setImport'].forEach(id => { $(id).hidden = true; $(id + 'L').hidden = true; });
+// the Claude version can only copy the account; the website can copy and load it
+if (!window.ZSWeb) ['setImport'].forEach(id => { $(id).hidden = true; $(id + 'L').hidden = true; });
 if ($('setImport')) $('setImport').addEventListener('click', () => { $('importMsg').textContent = ''; $('importCode').value = ''; $('importBox').hidden = false; });
 $('importClose').addEventListener('click', () => { $('importBox').hidden = true; });
 $('importGo').addEventListener('click', () => {
