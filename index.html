@@ -8855,7 +8855,7 @@ function updateMatch(dt) {
   updateBombs();
   runEffects(dt);
   if (me.alive) { playerView(dt); specCam = null; tickPlayerEmote(dt); }
-  else spectateView(dt);
+  else { spectateView(dt); if (katana && katana.visible) { katana.visible = false; P.swing = 1; P.dash = 0; } } // knocked out in the middle of a katana dash: put the katana away
   vm.visible = me.alive && !(katana && katana.visible) && !P.scoped && !me.emote && !(P.megaT > 0);
   $('game').classList.toggle('dead', !me.alive && phase === 'live');
   if (vm.userData.book) vm.userData.book.visible = me.alive;
